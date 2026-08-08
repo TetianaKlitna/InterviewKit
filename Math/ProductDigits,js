@@ -1,0 +1,17 @@
+function ProductDigits(num) { 
+  let min = Infinity;
+  const len = Math.sqrt(num);
+  for(let i = 1; i <= len; i++){
+    if(num%i === 0){
+      let res = num/i;
+      const curr = res.toString().length + i.toString().length;
+      min = Math.min(min, curr)
+    }
+  }
+
+  return min; 
+
+}
+   
+// keep this function call here 
+console.log(ProductDigits(readline()));
