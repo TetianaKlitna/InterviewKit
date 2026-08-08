@@ -1,0 +1,33 @@
+function MovingMedian(arr) { 
+
+  const getMedian = (w) => {
+     w.sort( (a, b) => a-b)
+     const ind = Math.trunc(w.length/2);
+     if(w.length%2 === 0){
+      return (w[ind-1] + w[ind])/2;
+     }
+
+     return w[ind];
+  };
+
+  let res = [];
+  const len = Math.min(arr[0], arr.length);
+  let left = 1;
+  let right = 1;
+  while(right < len){
+    res.push(getMedian(arr.slice(left, right + 1)));
+    right++;
+  }
+  while(right < arr.length){
+    res.push(getMedian(arr.slice(left, right + 1)));
+    left++;
+    right++;
+  }
+
+  
+  return res.join(','); 
+
+}
+   
+// keep this function call here 
+console.log(MovingMedian(readline()));
